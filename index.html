@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="description" content="且曼学院 × 大冰的小屋 · 九炼成钢。按 Day 1 到 Day 9 翻阅课程笔记。">
+<title>九炼成钢 · 且曼学院 × 大冰的小屋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --paper: #f4f1ea;
+  --ink: #191815;
+  --mute: #69635a;
+  --line: #19181524;
+  --font: "Inter Tight", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --gutter: clamp(18px, 3.3vw, 52px);
+  --footer: max(22px, env(safe-area-inset-bottom));
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 14px/1.5 var(--font);
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 .073 .073 .074 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: .35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+button, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { text-decoration: none; }
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid #3059df;
+  outline-offset: 4px;
+}
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+svg { flex: none; display: block; }
+.pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: #fbf9f2e8;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+}
+.pill:hover { border-color: #1918155e; }
+.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.primary:hover { background: #38342d; }
+
+.header {
+  position: fixed;
+  z-index: 9;
+  inset: 27px var(--gutter) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.brand {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.06em;
+  text-shadow: 0 0 6px var(--paper);
+}
+.brand svg { width: 22px; height: 22px; }
+.quick-link {
+  pointer-events: auto;
+  min-height: 38px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px #251d0e08;
+}
+body.focus .header { visibility: hidden; }
+.course-intro {
+  width: min(680px, calc(100% - 32px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 6px 18px 18px 6px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 100px #25201438;
+}
+.course-intro::backdrop {
+  background: #26231d52;
+  backdrop-filter: blur(9px);
+}
+.course-intro[open] { animation: intro-enter .45s cubic-bezier(.16,1,.3,1); }
+.course-intro[open]::backdrop { animation: intro-fade .35s ease; }
+.intro-sheet {
+  position: relative;
+  padding: clamp(28px, 5vw, 48px);
+  border-left: 5px solid #0875eb;
+}
+.intro-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+}
+.intro-partners {
+  margin: 0 32px 28px 0;
+  color: var(--mute);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.intro-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.intro-heading h2 {
+  margin: 0;
+  font-size: clamp(36px, 7vw, 64px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+.intro-heading img { width: clamp(58px, 12vw, 86px); height: auto; }
+.intro-lead { margin: 24px 0 14px; font-size: clamp(17px, 3vw, 21px); line-height: 1.65; font-weight: 600; }
+.intro-description { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.9; }
+.intro-learning {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 28px 0;
+  padding: 24px 0;
+  border-block: 1px solid var(--line);
+}
+.intro-learning dt { margin-bottom: 9px; font-size: 14px; font-weight: 700; }
+.intro-learning dd { margin: 0; color: var(--mute); font-size: 12px; line-height: 1.8; }
+.intro-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.intro-footer p { margin: 0; color: var(--mute); font-size: 12px; }
+.intro-browse { min-height: 43px; font-size: 13px; }
+body.intro-open .art, body.intro-open .art i { animation-play-state: paused; }
+@keyframes intro-enter {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 480px) {
+  .intro-learning { grid-template-columns: 1fr; gap: 18px; margin: 24px 0; padding: 20px 0; }
+  .intro-learning dt { margin-bottom: 4px; }
+  .intro-footer { flex-wrap: wrap; }
+  .intro-partners { font-size: 10px; letter-spacing: .02em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-intro[open], .course-intro[open]::backdrop { animation: none; }
+}
+.hero {
+  position: fixed;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 100%;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hero h1 {
+  margin: 0;
+  font-size: min(clamp(64px, 8vw, 112px), 10.8dvh);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+.title-mask {
+  display: block;
+  padding: .055em .11em .105em;
+  overflow: clip;
+}
+.title-mask + .title-mask { margin-top: .14em; }
+.title-line { display: block; transform: translateY(114%); white-space: nowrap; }
+.title-partners {
+  color: var(--mute);
+  font-size: clamp(12px, .19em, 20px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .1em;
+}
+.partner-mark {
+  display: inline-block;
+  margin-inline: .65em;
+  color: #9b958b;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.title-accent { color: #0875eb; }
+.hero-actions { opacity: 0; }
+.subline {
+  margin: 18px auto 18px;
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .08em;
+}
+.cta {
+  min-height: 47px;
+  padding-inline: 19px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: auto;
+}
+.course-logo {
+  display: block;
+  width: min(106px, 13dvh);
+  height: auto;
+  margin: 12px auto 0;
+}
+.hero[inert] .cta { pointer-events: none; }
+body.grid .hero h1 { text-shadow: none; }
+body.grid .subline { visibility: hidden; }
+body.grid .course-logo { width: min(84px, 11dvh); margin-top: 18px; }
+
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  perspective: 1500px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.book, .shadow {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--w);
+  height: var(--h);
+  will-change: transform;
+}
+.book { cursor: grab; transform-style: preserve-3d; }
+.book.dragging, #stage.spinning { cursor: grabbing; }
+.book[aria-hidden="true"] { pointer-events: none; }
+.shadow {
+  pointer-events: none;
+  border-radius: 9%;
+  background: #4a362d54;
+  filter: blur(13px);
+}
+.b3d, .face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(-.5 * var(--h)) 0 0 calc(-.5 * var(--w));
+  transform-style: preserve-3d;
+}
+.face { border-radius: 2px 5px 5px 2px; }
+.front {
+  transform: translateZ(calc(var(--d) / 2)) rotateY(calc(var(--open, 0) * -158deg));
+  transform-origin: left center;
+}
+.jacket, .endpaper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  backface-visibility: hidden;
+}
+.jacket {
+  transform: translateZ(.14px);
+  container-type: inline-size;
+  background: var(--cover);
+  color: var(--print);
+  box-shadow: inset 0 0 0 1px #211a2630, inset 3px 0 5px #ffffff48, inset -1px 0 2px #0002;
+}
+.jacket::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 3.2%;
+  width: 1.8%;
+  background: linear-gradient(90deg,#0003,#fff3 68%,#0001);
+  pointer-events: none;
+}
+.jacket::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  inset: -25% -65%;
+  background: linear-gradient(115deg,transparent 32%,#fff1 43%,#fff6 48%,#fff1 52%,transparent 65%);
+  transform: translateX(var(--gx, 0%));
+  mix-blend-mode: soft-light;
+}
+.series, .cover-title {
+  position: absolute;
+  z-index: 1;
+  left: 10%;
+  right: 6%;
+}
+.series {
+  top: 6.5%;
+  right: 9%;
+  padding-bottom: 5%;
+  border-bottom: 1px solid currentColor;
+  font-size: 4.6cqw;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+.cover-title {
+  top: 17%;
+  right: 9%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 36cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.075em;
+  white-space: nowrap;
+}
+.cover-day {
+  font-size: 4.7cqw;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+.cover-number { font-variant-numeric: lining-nums tabular-nums; }
+.cover-footer {
+  position: absolute;
+  inset: auto 9% 6% 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3%;
+  padding-top: 4%;
+  border-top: 1px solid currentColor;
+  font-size: 3.6cqw;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.cover-volume { white-space: nowrap; font-size: 3.2cqw; letter-spacing: .02em; }
+.cover-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888' filter='url(%23n)' d='M0 0h120v120H0z'/%3E%3C/svg%3E");
+}
+.art, .art i { position: absolute; }
+.art {
+  inset: 45% 10% 17%;
+  animation: cover-breathe 12s ease-in-out infinite alternate;
+  animation-delay: calc(var(--index) * -1.4s);
+}
+.art i { display: block; }
+[data-day="1"] .art {
+  inset: 45% 13% 17% 15%;
+  background: #e9ff63;
+  clip-path: polygon(49% 0, 56% 26%, 77% 7%, 75% 36%, 99% 30%, 85% 50%, 100% 69%, 72% 67%, 77% 96%, 56% 81%, 48% 100%, 39% 77%, 16% 97%, 23% 69%, 0 64%, 18% 51%, 3% 29%, 29% 31%, 24% 6%, 43% 24%);
+  transform: rotate(-9deg);
+}
+[data-day="1"] .art i:first-child {
+  inset: 35% 31%;
+  border-radius: 50%;
+  background: #2d5bff;
+  box-shadow: inset 0 0 0 1px #19181528;
+}
+[data-day="1"] .art i:nth-child(2) { inset: 43% 40%; border: 1px solid #e9ff63; border-radius: 50%; }
+[data-day="2"] .art i {
+  width: 57%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #733be5;
+}
+[data-day="2"] .art i:first-child { top: 0; left: 1%; box-shadow: inset 0 0 0 1px #0002; }
+[data-day="2"] .art i:nth-child(2) { right: 0; bottom: 2%; background: #f67a49; mix-blend-mode: multiply; }
+[data-day="2"] .art i:nth-child(3) { top: 35%; left: 36%; width: 29%; background: #272044; }
+[data-day="2"] .art { border: 1px solid #27204450; border-radius: 50%; }
+[data-day="3"] .art {
+  background: repeating-radial-gradient(ellipse at 50% 46%, #2a2121 0 .8cqw, transparent 1cqw 4.5cqw);
+  clip-path: ellipse(50% 47% at 50% 50%);
+  transform: rotate(-12deg);
+}
+[data-day="3"] .art i:first-child { inset: 38% 42%; background: #f8f0bf; border-radius: 50%; }
+[data-day="4"] .art { inset: 45% 15% 17%; }
+[data-day="4"] .art i { bottom: 0; border: 2.6cqw solid #1d4e3d; border-radius: 55% 55% 0 0; }
+[data-day="4"] .art i:first-child { inset: 1% 0 0; }
+[data-day="4"] .art i:nth-child(2) { inset: 19% 14% 0; }
+[data-day="4"] .art i:nth-child(3) { inset: 37% 28% 0; background: #f8f0bf; }
+[data-day="5"] .art {
+  inset: 45% 10% 18%;
+  background: repeating-linear-gradient(133deg,#c7b1ff 0 .8cqw,transparent 1cqw 4.6cqw);
+  clip-path: polygon(5% 15%, 70% 0, 99% 29%, 88% 89%, 27% 96%, 0 64%);
+}
+[data-day="5"] .art i:first-child { inset: 27% 20%; background: #fe9ad1; transform: rotate(-14deg); }
+[data-day="5"] .art i:nth-child(2) { inset: 34% 27%; border: 1px solid #302546; transform: rotate(-14deg); }
+[data-day="6"] .art i { width: 47%; aspect-ratio: 1; border-radius: 50%; background: #922a63; }
+[data-day="6"] .art i:first-child { top: 0; left: 26%; }
+[data-day="6"] .art i:nth-child(2) { top: 24%; left: 4%; background: #fa544c; mix-blend-mode: multiply; }
+[data-day="6"] .art i:nth-child(3) { top: 24%; left: 48%; background: #4b3266; mix-blend-mode: multiply; }
+[data-day="7"] .art {
+  inset: 45% 14% 17%;
+  background: #392267;
+  clip-path: polygon(7% 32%, 45% 32%, 30% 0, 95% 39%, 60% 94%, 52% 60%, 11% 61%);
+  transform: rotate(-14deg);
+}
+[data-day="8"] .art {
+  background: repeating-radial-gradient(circle at 50% 50%, #503b99 0 .8cqw, transparent 1cqw 5cqw);
+  border-radius: 50%;
+}
+[data-day="8"] .art i:first-child { inset: 32%; border-radius: 50%; background: #ffe05c; }
+[data-day="8"] .art i:nth-child(2) { inset: 12%; border: 1px solid #503b99; border-radius: 50%; transform: translateX(11%); }
+[data-day="9"] .art {
+  background: #222549;
+  clip-path: polygon(2% 39%, 24% 22%, 43% 49%, 79% 8%, 99% 22%, 44% 90%);
+  transform: rotate(-7deg);
+}
+[data-day="9"] .art i:first-child {
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 1.8cqw, #d7ed5966 1.8cqw 2cqw);
+}
+@keyframes cover-breathe {
+  from { translate: 0 0; rotate: -2deg; }
+  to { translate: 0 -2%; rotate: 2deg; }
+}
+@keyframes cover-orbit {
+  from { transform: translate(-3%, -2%); }
+  to { transform: translate(4%, 3%); }
+}
+[data-day="2"] .art i, [data-day="6"] .art i {
+  animation: cover-orbit 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--index) * -.8s);
+}
+[data-day="2"] .art i:nth-child(2), [data-day="6"] .art i:nth-child(2) { animation-direction: alternate-reverse; }
+.book:is(:hover, :focus-visible) .series { letter-spacing: .28em; }
+.series { transition: letter-spacing .6s ease; }
+body.focus .art, body.focus .art i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .art, .art i { animation: none !important; }
+  .series { transition: none; }
+}
+.endpaper {
+  transform: rotateY(180deg) translateZ(.45px);
+  background: radial-gradient(circle,var(--spine) 7%,transparent 8%) 0 0 / 9% 6%, var(--end);
+  box-shadow: inset -12px 0 15px #231d2520, inset 0 0 0 1px #2916332a;
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--w) * .075);
+  padding: calc(var(--w) * .12);
+  transform: translateZ(calc(var(--d) / 2 - 1.4px));
+  background: #fdf8ec;
+  box-shadow: inset 9px 0 11px -6px #57433371, inset 0 0 0 1px #3122091e;
+  color: var(--ink);
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+.page-day {
+  font-size: calc(var(--w) * .069);
+  font-weight: 700;
+  line-height: 1;
+}
+.page-heading { font-size: calc(var(--w) * .128); font-weight: 700; line-height: 1.22; }
+.page-copy { font-size: calc(var(--w) * .063); line-height: 1.48; color: #544f44; }
+.page-footer {
+  margin-top: auto;
+  padding-top: calc(var(--w) * .05);
+  border-top: 1px solid #7860473f;
+  font-size: calc(var(--w) * .059);
+  color: #5e574b;
+}
+.back {
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  background: var(--spine);
+  box-shadow: inset 0 0 0 1px #0002;
+  backface-visibility: hidden;
+}
+.spine, .fore-edge { width: var(--d); margin-left: calc(-.5 * var(--d)); }
+.spine {
+  display: grid;
+  place-items: center;
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  border-radius: 1px;
+  background: linear-gradient(90deg,#0005,#fff3 38%,transparent 65%,#0002), var(--spine);
+  color: var(--print);
+  font-size: calc(var(--d) * .54);
+  font-weight: 700;
+  letter-spacing: .07em;
+  writing-mode: vertical-rl;
+}
+.fore-edge, .top-edge, .bottom-edge {
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg,#c9bea9 0 1px,#f5ecdb 1px 3px);
+  box-shadow: inset 1.5px 0 var(--cover), inset -1.5px 0 var(--spine);
+}
+.fore-edge { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - .8px)); }
+.top-edge, .bottom-edge {
+  height: var(--d);
+  margin-top: calc(-.5 * var(--d));
+  background: repeating-linear-gradient(0deg,#d2c8b4 0 1px,#f5ecdb 1px 3px);
+  box-shadow: inset 0 1.5px var(--cover), inset 0 -1.5px var(--spine);
+}
+.top-edge { transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - .5px)); }
+.bottom-edge { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 - .5px)); }
+
+.hint {
+  position: fixed;
+  z-index: 7;
+  bottom: calc(var(--footer) + 7px);
+  left: var(--gutter);
+  margin: 0;
+  color: var(--mute);
+  font-size: 12px;
+  text-shadow: 0 0 4px var(--paper), 0 0 8px var(--paper);
+  pointer-events: none;
+}
+.layout-switch {
+  position: fixed;
+  z-index: 8;
+  right: var(--gutter);
+  bottom: var(--footer);
+  min-height: 38px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow: 0 2px 6px #251d0e08;
+}
+.layout-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 31px;
+  min-width: 66px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  background: transparent;
+}
+.layout-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.layout-switch button[aria-pressed="false"]:hover { background: #eae4d8; }
+body.focus .hint, body.focus .layout-switch { visibility: hidden; pointer-events: none; }
+.tooltip {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 99px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.close {
+  position: fixed;
+  z-index: 10;
+  top: 24px;
+  left: var(--gutter);
+}
+.close, .focus-nav button {
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+}
+.focus-panel {
+  position: fixed;
+  z-index: 6;
+  top: 50%;
+  left: 58%;
+  width: min(34vw, 460px);
+  max-height: calc(100dvh - 140px);
+  padding: 3px;
+  transform: translateY(-50%);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.focus-panel[inert] { visibility: hidden; }
+.focus-panel > * { opacity: 0; }
+.focus-day {
+  margin: 0 0 11px;
+  color: var(--mute);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.focus-heading {
+  margin: 0;
+  font-size: clamp(30px, 4.1vw, 61px);
+  font-weight: 650;
+  letter-spacing: -.09em;
+  line-height: 1.15;
+}
+.focus-copy { margin: 17px 0 23px; max-width: 340px; color: var(--mute); font-size: 15px; line-height: 1.7; }
+.notes-link { font-size: 13px; font-weight: 600; }
+.focus-nav {
+  position: fixed;
+  z-index: 8;
+  bottom: var(--footer);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.focus-position { color: var(--mute); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 759px) {
+  :root { --footer: max(15px, env(safe-area-inset-bottom)); }
+  .header, .close { top: 15px; }
+  .brand { font-size: 13px; }
+  .brand svg { width: 20px; height: 20px; }
+  .quick-link { min-height: 34px; padding-inline: 11px; font-size: 11px; }
+  .hero h1 { font-size: clamp(44px, 12vw, 80px); text-shadow: 0 0 .11em var(--paper), 0 0 .20em var(--paper); }
+  .title-partners { letter-spacing: .04em; }
+  .partner-mark { margin-inline: .45em; }
+  .subline { margin: 14px auto 16px; font-size: 12px; text-shadow: 0 0 7px var(--paper), 0 0 7px var(--paper); }
+  .cta { min-height: 41px; padding-inline: 14px 12px; font-size: 12px; }
+  .course-logo { width: min(88px, 12.5dvh); margin-top: 10px; }
+  .hint { display: none; }
+  .layout-switch { right: auto; left: 50%; transform: translateX(-50%); }
+  .close, .focus-nav button { width: 38px; min-height: 38px; }
+  .focus-panel {
+    inset: 55% var(--gutter) calc(var(--footer) + 50px);
+    width: auto;
+    max-height: none;
+    transform: none;
+  }
+  .focus-day { font-size: 13px; margin-bottom: 7px; }
+  .focus-heading { font-size: clamp(27px, 8.2vw, 43px); }
+  .focus-copy { margin: 10px 0 14px; font-size: 13px; }
+}
+@media (max-height: 560px) {
+  .header, .close { top: 12px; }
+  .hero h1 { font-size: min(clamp(44px, 12vw, 80px), 10.8dvh); }
+  .subline { margin-block: 9px 11px; }
+  .course-logo { width: min(77px, 11dvh); margin-top: 9px; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <p class="brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C9.4 4.3 6.4 4 3 5.2v13c3.4-1.2 6.4-.9 9 1.3 2.6-2.2 5.6-2.5 9-1.3v-13c-3.4-1.2-6.4-.9-9 1.3Zm0 0v13"/></svg>
+    陪读笔记
+  </p>
+  <button class="pill quick-link" id="intro-trigger" type="button" aria-haspopup="dialog" aria-controls="course-intro">课程介绍 <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></button>
+</header>
+
+<dialog class="course-intro" id="course-intro" aria-labelledby="intro-title" aria-describedby="intro-lead">
+  <div class="intro-sheet">
+    <button class="pill intro-close" id="intro-close" type="button" aria-label="关闭课程介绍" autofocus>
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10m0-10L5 15"/></svg>
+    </button>
+    <p class="intro-partners">且曼学院 × 大冰的小屋</p>
+    <div class="intro-heading">
+      <h2 id="intro-title"><span class="title-accent">九</span>炼成钢</h2>
+      <img src="./course-logo.png" width="480" height="480" alt="大冰的小屋 · 2026 AI 集训">
+    </div>
+    <p class="intro-lead" id="intro-lead">九天时间，把 AI 用进自己的生活与工作。</p>
+    <p class="intro-description">从 AI 基础和工具上手出发，在图像、音视频创作与实际项目中边学边做。通过课堂演示、动手练习与作品交流，学会提出需求、拆解任务、判断结果，把自己的想法一步步做出来。</p>
+    <dl class="intro-learning">
+      <div><dt>认识工具</dt><dd>理解模型、Agent 与 Skill，找到适合自己任务的用法。</dd></div>
+      <div><dt>动手实践</dt><dd>从具体需求出发，尝试创作图片、网页与自己的小工具。</dd></div>
+      <div><dt>持续复盘</dt><dd>用笔记记录方法，在测试与修改中积累可复用的经验。</dd></div>
+    </dl>
+    <div class="intro-footer">
+      <p>每天的学习与实践，都收进这九本笔记。</p>
+      <button class="pill primary intro-browse" id="intro-browse" type="button">翻阅课程笔记 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<main id="hero" class="hero">
+  <h1 aria-label="且曼学院 × 大冰的小屋 · 九炼成钢">
+    <span class="title-mask"><span class="title-line title-partners">且曼学院<span class="partner-mark">×</span>大冰的小屋</span></span>
+    <span class="title-mask"><span class="title-line"><span class="title-accent">九</span>炼成钢</span></span>
+  </h1>
+  <div class="hero-actions">
+    <p class="subline">点击书封，按天翻阅课程笔记。</p>
+    <button id="cta" class="cta primary pill" type="button" aria-controls="stage">
+      <span>查看课程目录</span>
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+    </button>
+    <img class="course-logo" src="./course-logo.png" width="480" height="480" alt="大冰的小屋 · 2026 AI 集训">
+  </div>
+</main>
+
+<div id="stage" role="group" aria-label="九天课程书封"></div>
+<p class="hint">拖动书本 · 滚动旋转 · 点击打开</p>
+<div class="pill layout-switch" role="group" aria-label="课程书封布局">
+  <button type="button" id="orbit" aria-pressed="true">
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><ellipse cx="8" cy="8" rx="6.5" ry="3.6" transform="rotate(-35 8 8)"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/></svg> 环绕
+  </button>
+  <button type="button" id="grid" aria-pressed="false">
+    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 2h4v4H2zm8 0h4v4h-4zM2 10h4v4H2zm8 0h4v4h-4z" stroke-linejoin="round"/></svg> 目录
+  </button>
+</div>
+
+<button class="primary pill close" type="button" id="close" aria-label="关闭书本" hidden>
+  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10m0-10L5 15"/></svg>
+</button>
+<section class="focus-panel" id="panel" aria-labelledby="focus-heading" inert>
+  <p id="focus-day" class="focus-day"></p>
+  <h2 id="focus-heading" class="focus-heading"></h2>
+  <p id="focus-copy" class="focus-copy"></p>
+  <div><a id="notes-link" class="pill primary notes-link" hidden><span></span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a></div>
+</section>
+<nav id="focus-nav" class="focus-nav" aria-label="切换课程日期" hidden>
+  <button id="prev" type="button" class="pill" aria-label="前一天">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4m5 5-5-5 5-5"/></svg>
+  </button>
+  <span id="focus-position" class="focus-position" aria-live="polite"></span>
+  <button id="next" type="button" class="pill" aria-label="后一天">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+  </button>
+</nav>
+<div id="tooltip" class="tooltip" aria-hidden="true"></div>
+
+<script>
+"use strict";
+
+const days = [
+  { cover: "#2d5bff", spine: "#2442b6", end: "#d8e6ff", print: "#fffdf6", tilt: -13,
+    heading: "先打基础，再谈验收",
+    copy: "从学习心态、工具环境到第一个个人 Agent，回顾第一天的重点与作业。",
+    notesHref: "./day-1.html" },
+  { cover: "#f3e648", spine: "#c5b836", end: "#fff5bc", print: "#282241", tilt: 9,
+    heading: "先拆解，再让 AI 动手",
+    copy: "从「找、拆、做」到 Codex 生图、Skill、MCP 和电脑操作，复盘桌宠与网页作业。",
+    notesHref: "./day-2.html" },
+  { cover: "#ff7563", spine: "#c64941", end: "#ffddd3", print: "#292124", tilt: -7 },
+  { cover: "#82d9b1", spine: "#589c81", end: "#d9f4dc", print: "#183e34", tilt: 12 },
+  { cover: "#302546", spine: "#24172e", end: "#dfcdf8", print: "#f3eaff", tilt: -12 },
+  { cover: "#f6a1ca", spine: "#ce729c", end: "#fbe0ef", print: "#43213d", tilt: 10 },
+  { cover: "#ffa241", spine: "#cf7126", end: "#ffe5b8", print: "#32213a", tilt: -8 },
+  { cover: "#bbaafb", spine: "#8f7acb", end: "#e7dfff", print: "#30244d", tilt: 12 },
+  { cover: "#d7ed59", spine: "#a2b93d", end: "#eef6be", print: "#232343", tilt: -10 }
+];
+
+const $ = id => document.getElementById(id);
+const make = (tag, className, value) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value !== undefined) node.textContent = value;
+  return node;
+};
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const mix = (a, b, t) => a + (b - a) * t;
+const wrap = (value, size = 1) => ((value % size) + size) % size;
+const TAU = 2 * Math.PI;
+const axes = ["x", "y", "z", "rx", "ry", "rz", "s", "o", "open"];
+const stiffness = [120, 120, 140, 160, 160, 120, 170, 90, 110];
+const damping = [17, 17, 20, 18, 18, 15, 21, 19, 20];
+const stage = $("stage");
+const hero = $("hero");
+const panel = $("panel");
+const close = $("close");
+const focusNav = $("focus-nav");
+const notesLink = $("notes-link");
+const cta = $("cta");
+const arrow = cta.querySelector("svg");
+const headlines = [...hero.querySelectorAll(".title-line")];
+const heroActions = hero.querySelector(".hero-actions");
+const tooltip = $("tooltip");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const unprovided = "这一天的课程笔记尚未添加。";
+const courseIntro = $("course-intro");
+const introTrigger = $("intro-trigger");
+
+introTrigger.addEventListener("click", () => {
+  cursor.active = false;
+  hover = null;
+  spin = 0;
+  courseIntro.returnValue = "";
+  courseIntro.showModal();
+  document.body.classList.add("intro-open");
+});
+$("intro-close").addEventListener("click", () => courseIntro.close());
+courseIntro.addEventListener("close", () => {
+  document.body.classList.remove("intro-open");
+  if (courseIntro.returnValue === "browse") {
+    setLayout("grid");
+    books[0].node.focus({ preventScroll: true });
+    return;
+  }
+  introTrigger.focus({ preventScroll: true });
+});
+courseIntro.addEventListener("click", event => {
+  if (event.target !== courseIntro) return;
+  const bounds = courseIntro.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+    courseIntro.close();
+  }
+});
+$("intro-browse").addEventListener("click", () => {
+  courseIntro.close("browse");
+});
+
+function buildBook(data, index) {
+  const day = index + 1;
+  const label = "Day " + day;
+  const node = make("div", "book");
+  node.dataset.day = day;
+  node.style.setProperty("--index", index);
+  node.setAttribute("role", "button");
+  node.setAttribute("aria-label", label);
+  node.tabIndex = 0;
+  for (const key of ["cover", "spine", "end", "print"]) node.style.setProperty("--" + key, data[key]);
+
+  const hardcover = make("div", "b3d");
+  hardcover.setAttribute("aria-hidden", "true");
+  const front = make("div", "face front");
+  const jacket = make("div", "jacket");
+  const art = make("span", "art");
+  art.append(make("i"), make("i"), make("i"));
+  const coverTitle = make("span", "cover-title");
+  coverTitle.append(make("span", "cover-day", "DAY"), make("span", "cover-number", String(day).padStart(2, "0")));
+  const coverFooter = make("span", "cover-footer");
+  coverFooter.append(
+    make("span", "cover-topic", data.heading || "九天 AI 课程"),
+    make("span", "cover-volume", String(day).padStart(2, "0") + " / 09")
+  );
+  jacket.append(make("span", "series", "九炼成钢"), coverTitle, art, coverFooter, make("span", "cover-grain"));
+  front.append(jacket, make("div", "endpaper"));
+  const page = make("div", "face page");
+  page.append(
+    make("span", "page-day", label),
+    make("span", "page-heading", data.heading || "课程笔记"),
+    make("span", "page-copy", data.copy || unprovided),
+    make("span", "page-footer", "陪读笔记")
+  );
+  hardcover.append(
+    make("div", "face back"), make("div", "face spine", label), make("div", "face fore-edge"),
+    make("div", "face top-edge"), make("div", "face bottom-edge"), page, front
+  );
+  const shadow = make("div", "shadow");
+  node.append(hardcover);
+  stage.append(shadow, node);
+  const p = Object.fromEntries(axes.map(axis => [axis, 0]));
+  const v = { ...p };
+  p.s = .14;
+  node.style.visibility = shadow.style.visibility = "hidden";
+  return { ...data, node, shadow, p, v, target: { ...p }, label, index, seed: Math.sin(index * 91.7) * .5 + .5 };
+}
+
+const books = days.map(buildBook);
+let W, H, BW, BH, mobile, path, perimeter;
+let heroWidth = 0;
+let heroHeight = 0;
+let phase = TAU * .595;
+let spin = 0;
+let layout = "orbit";
+let focus = null;
+let opener = null;
+let openedAt = 0;
+let hover = null;
+let gesture = null;
+const cursor = { x: 0, y: 0, active: false, moved: false };
+const spring = (p = 0, k = 130, d = 19) => ({ p, v: 0, k, d });
+const ui = { y: spring(), scale: spring(1), opacity: spring(1), line1: spring(), line2: spring(), actions: spring(), arrow: spring(), tooltip: spring() };
+const panelItems = [...panel.children].map(node => ({ ...spring(), node }));
+const started = performance.now();
+let frameTime = started;
+let lastHoverAt = 0;
+
+function sizeStage() {
+  W = stage.clientWidth;
+  H = stage.clientHeight;
+  mobile = W < 760;
+  BW = mobile ? Math.min(.245 * W, 130) : clamp(.114 * W, 106, 180);
+  BW = Math.min(BW, H * .208);
+  BH = BW * 1.327;
+  stage.style.setProperty("--w", BW + "px");
+  stage.style.setProperty("--h", BH + "px");
+  stage.style.setProperty("--d", BW * .087 + "px");
+
+  const rx = Math.min(W * (mobile ? .39 : .406), W / 2 - BW * .46);
+  const ry = Math.min(H * .348, H / 2 - BH * .54 - (mobile ? 28 : 20));
+  perimeter = 0;
+  path = [];
+  for (let i = 0; i <= 720; i++) {
+    const angle = i * TAU / 720;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const x = Math.sign(cos) * Math.sqrt(Math.abs(cos)) * rx;
+    const y = Math.sign(sin) * Math.sqrt(Math.abs(sin)) * ry;
+    const previous = path[i - 1];
+    if (previous) perimeter += Math.hypot(x - previous.x, y - previous.y);
+    path.push({ x, y, distance: perimeter });
+  }
+}
+
+function ringAt(fraction) {
+  const distance = wrap(fraction) * perimeter;
+  let low = 0;
+  let high = path.length - 1;
+  while (high - low > 1) {
+    const mid = (low + high) >> 1;
+    if (path[mid].distance <= distance) low = mid;
+    else high = mid;
+  }
+  const a = path[low];
+  const b = path[high];
+  const t = (distance - a.distance) / (b.distance - a.distance);
+  return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) };
+}
+
+sizeStage();
+window.addEventListener("resize", sizeStage);
+new ResizeObserver(() => {
+  heroWidth = hero.offsetWidth;
+  heroHeight = hero.offsetHeight;
+}).observe(hero);
+for (const book of books) {
+  book.p.x = W / 2;
+  book.p.y = H * .49;
+  book.p.rz = book.tilt;
+}
+
+function openBook(book, trigger) {
+  if (!focus) opener = trigger;
+  focus = book;
+  openedAt = performance.now();
+  hover = null;
+  document.body.classList.add("focus");
+  hero.inert = true;
+  panel.inert = false;
+  close.hidden = false;
+  focusNav.hidden = false;
+  $("focus-day").textContent = book.label;
+  $("focus-heading").textContent = book.heading || "课程笔记";
+  $("focus-copy").textContent = book.copy || unprovided;
+  notesLink.hidden = !book.notesHref;
+  if (book.notesHref) {
+    notesLink.href = book.notesHref;
+    notesLink.firstElementChild.textContent = "阅读 " + book.label + " 笔记";
+  }
+  $("focus-position").textContent = (book.index + 1) + " / " + books.length;
+  panel.scrollTop = 0;
+  for (const item of panelItems) { item.p = 0; item.v = 0; }
+
+  for (const entry of books) {
+    entry.node.tabIndex = -1;
+    entry.node.setAttribute("aria-hidden", String(entry !== book));
+  }
+  if (trigger) close.focus({ preventScroll: true });
+}
+
+function closeBook() {
+  if (!focus) return;
+  focus = null;
+  document.body.classList.remove("focus");
+  hero.inert = false;
+  panel.inert = true;
+  close.hidden = focusNav.hidden = true;
+  for (const book of books) {
+    book.node.tabIndex = 0;
+    book.node.removeAttribute("aria-hidden");
+  }
+  opener?.focus({ preventScroll: true });
+  opener = null;
+}
+
+function stepBook(direction) {
+  if (focus) openBook(books[wrap(focus.index + direction, books.length)]);
+}
+
+function setLayout(next) {
+  if (next === layout) return;
+  layout = next;
+  const grid = next === "grid";
+  document.body.classList.toggle("grid", grid);
+  $("grid").setAttribute("aria-pressed", String(grid));
+  $("orbit").setAttribute("aria-pressed", String(!grid));
+  cta.querySelector("span").textContent = grid ? "回到环绕" : "查看课程目录";
+  for (const book of books) {
+    book.v.rz += (book.seed - .5) * 160;
+    book.v.z += 85 + 110 * book.seed;
+  }
+}
+
+cta.addEventListener("click", () => setLayout(layout === "orbit" ? "grid" : "orbit"));
+$("orbit").addEventListener("click", () => setLayout("orbit"));
+$("grid").addEventListener("click", () => setLayout("grid"));
+close.addEventListener("click", closeBook);
+$("prev").addEventListener("click", () => stepBook(-1));
+$("next").addEventListener("click", () => stepBook(1));
+
+const bookAt = node => {
+  const root = node?.closest(".book");
+  return root ? books[Number(root.dataset.day) - 1] : null;
+};
+function trackPointer(event) {
+  cursor.x = event.clientX;
+  cursor.y = event.clientY;
+  cursor.active = event.pointerType !== "touch";
+  cursor.moved = true;
+}
+
+stage.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  const book = bookAt(event.target);
+  if (focus) {
+    if (book !== focus) closeBook();
+    return;
+  }
+  trackPointer(event);
+  gesture = {
+    id: event.pointerId, book, x: event.clientX, y: event.clientY,
+    startX: event.clientX, startY: event.clientY, time: performance.now(),
+    offsetX: book ? book.p.x - event.clientX : 0,
+    offsetY: book ? book.p.y - event.clientY : 0,
+    vx: 0, vy: 0, moved: false
+  };
+  stage.setPointerCapture(event.pointerId);
+  if (book) book.node.classList.add("dragging");
+  else if (layout === "orbit") stage.classList.add("spinning");
+});
+
+window.addEventListener("pointermove", event => {
+  if (!event.isPrimary) return;
+  trackPointer(event);
+  if (!gesture || gesture.id !== event.pointerId) return;
+  const now = performance.now();
+  const dt = clamp(now - gesture.time, 8, 48);
+  const dx = event.clientX - gesture.x;
+  const dy = event.clientY - gesture.y;
+  gesture.vx = mix(gesture.vx, dx * 16.667 / dt, .72);
+  gesture.vy = mix(gesture.vy, dy * 16.667 / dt, .72);
+  gesture.x = event.clientX;
+  gesture.y = event.clientY;
+  gesture.time = now;
+  gesture.moved ||= Math.hypot(gesture.x - gesture.startX, gesture.y - gesture.startY) >= 6;
+  if (!gesture.book && gesture.moved && layout === "orbit") {
+    const push = (dx - dy * .55) / W * 3.2;
+    phase = wrap(phase + push, TAU);
+    spin = clamp(push * .44, -.16, .16);
+  }
+}, { passive: true });
+
+function release(event, cancelled = false) {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  const drag = gesture;
+  gesture = null;
+  stage.classList.remove("spinning");
+  if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+  if (!drag.book) return;
+  drag.book.node.classList.remove("dragging");
+  if (cancelled) return;
+  if (!drag.moved) {
+    openBook(drag.book, drag.book.node);
+    return;
+  }
+  const decay = Math.exp(-(performance.now() - drag.time) / 100);
+  drag.book.v.x = clamp(drag.vx * 60 * decay, -2800, 2800);
+  drag.book.v.y = clamp(drag.vy * 60 * decay, -2800, 2800);
+  drag.book.v.rz = clamp(drag.vx * 5, -200, 200);
+}
+stage.addEventListener("pointerup", event => release(event));
+stage.addEventListener("pointercancel", event => release(event, true));
+stage.addEventListener("lostpointercapture", event => release(event, true));
+document.documentElement.addEventListener("pointerleave", () => {
+  cursor.active = false;
+  hover = null;
+});
+window.addEventListener("wheel", event => {
+  if (courseIntro.open || focus || layout !== "orbit") return;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? H : 1;
+  spin = clamp(spin + (event.deltaY || event.deltaX) * unit * .00009, -.19, .19);
+}, { passive: true });
+
+document.addEventListener("keydown", event => {
+  if (courseIntro.open) return;
+  if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (focus) {
+    if (event.key === "Escape") closeBook();
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      stepBook(event.key === "ArrowLeft" ? -1 : 1);
+    }
+    return;
+  }
+  const book = bookAt(event.target);
+  if (book && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    openBook(book, book.node);
+  }
+});
+
+function tickSpring(state, target, step, immediate) {
+  if (immediate) {
+    state.p = target;
+    state.v = 0;
+    return;
+  }
+  for (let i = 0; i < 4; i++) {
+    state.v += (state.k * (target - state.p) - state.d * state.v) * step;
+    state.p += state.v * step;
+  }
+  if (Math.abs(target - state.p) < .0005 && Math.abs(state.v) < .002) {
+    state.p = target;
+    state.v = 0;
+  }
+}
+
+function updateBook(book, step, immediate) {
+  for (const [i, axis] of axes.entries()) {
+    const target = book.target[axis];
+    if (immediate || (gesture?.book === book && (axis === "x" || axis === "y"))) {
+      book.p[axis] = target;
+      book.v[axis] = 0;
+      continue;
+    }
+    let p = book.p[axis];
+    let v = book.v[axis];
+    for (let n = 0; n < 4; n++) {
+      v += (stiffness[i] * (target - p) - damping[i] * v) * step;
+      p += v * step;
+    }
+    book.p[axis] = p;
+    book.v[axis] = v;
+  }
+}
+
+function paintBook(book, index) {
+  const { p, node, shadow } = book;
+  const opacity = p.o > .99 ? 1 : clamp(p.o, 0, 1);
+  const visible = opacity > .006;
+  node.style.visibility = shadow.style.visibility = visible ? "visible" : "hidden";
+  if (!visible) return;
+  const size = Math.max(.04, p.s);
+  const lift = Math.max(0, p.z);
+  node.style.zIndex = index + 1;
+  node.style.transform = `translate3d(${p.x - BW / 2}px,${p.y - BH / 2}px,${p.z}px) rotateZ(${p.rz}deg) rotateX(${p.rx}deg) rotateY(${p.ry}deg) scale(${size})`;
+  node.style.opacity = opacity;
+  node.style.setProperty("--open", clamp(p.open, 0, 1));
+  node.style.setProperty("--gx", (p.ry * 2 - p.rz * .4) + "%");
+  shadow.style.opacity = opacity * (.63 - Math.min(.4, lift * .0024));
+  shadow.style.transform = `translate3d(${p.x - BW / 2 + 5 + lift * .11}px,${p.y - BH / 2 + 9 + lift * .15}px,0) rotate(${p.rz}deg) scale(${size * (1 + lift * .0016)})`;
+}
+
+function gridPositions() {
+  const cols = mobile ? 3 : 5;
+  const rows = Math.ceil(books.length / cols);
+  const center = H * (mobile ? .625 : .65);
+  const heroScale = mobile ? .62 : .55;
+  const heroCenter = Math.max(H * .255, 54 + heroHeight * heroScale / 2);
+  const heroBottom = heroCenter + heroHeight * heroScale / 2;
+  const gapX = clamp(W * .027, 8, 31);
+  const gapY = clamp(H * .024, 9, 23);
+  const maxGridWidth = W - (mobile ? 32 : 110);
+  const maxGridHeight = Math.max(.14 * H, 2 * Math.min(center - heroBottom - 20, H - 68 - center));
+  const size = Math.max(.1, Math.min(.89,
+    (maxGridWidth - (cols - 1) * gapX) / (cols * BW),
+    (maxGridHeight - (rows - 1) * gapY) / (rows * BH)
+  ));
+  return { cols, rows, center, heroCenter, heroScale, size, dx: BW * size + gapX, dy: BH * size + gapY };
+}
+
+function assignTarget(book, grid, seconds, focusSeconds, mx, my, immediate) {
+  const target = book.target;
+  const point = ringAt(phase / TAU + book.index / books.length);
+  const depth = .6 + book.seed * .8;
+  const rx = (my - .5) * -17;
+  const ry = (mx - .5) * 22;
+  target.x = .5 * W + point.x;
+  target.y = .51 * H + point.y;
+  target.z = 17 * (book.seed - .5);
+  target.rx = rx;
+  target.ry = ry;
+  target.rz = book.tilt;
+  target.s = 1;
+  target.o = 1;
+  target.open = 0;
+
+  if (book === focus) {
+    target.s = mobile
+      ? Math.min(1.85, (W - 42) / (BW * 2.14), .35 * H / BH)
+      : Math.min(1.67, .57 * H / BH, (.58 * W - 66) / (2.09 * BW));
+    target.open = immediate || focusSeconds >= .58 ? .91 : .04;
+    target.x = mobile
+      ? .5 * W + BW * target.s * .55 * target.open
+      : Math.max(1.5 * BW * target.s + 28, .535 * W - BW * target.s / 2 - 23);
+    target.y = (mobile ? .33 : .50) * H;
+    target.z = 95;
+    target.rx *= .22;
+    target.ry = -11 + ry * .2;
+    target.rz = 0;
+    return;
+  }
+  if (focus) {
+    const angle = Math.atan2(point.y / H, point.x / W);
+    target.x += Math.cos(angle) * .52 * W;
+    target.y += Math.sin(angle) * .56 * H;
+    target.z = -90;
+    target.rz += Math.cos(angle) * 37;
+    target.s = .68;
+    target.o = 0;
+    return;
+  }
+  if (!immediate && seconds < .20 + book.index * .063 && !gesture && !grid) {
+    target.x = W / 2;
+    target.y = H * .49;
+    target.s = .14;
+    target.o = 0;
+    return;
+  }
+  if (grid) {
+    const row = Math.floor(book.index / grid.cols);
+    const rowCount = Math.min(grid.cols, books.length - row * grid.cols);
+    target.x = W / 2 + (book.index % grid.cols - (rowCount - 1) / 2) * grid.dx - (mx - .5) * depth * 6;
+    target.y = grid.center + (row - (grid.rows - 1) / 2) * grid.dy - (my - .5) * depth * 5;
+    target.s = grid.size;
+    target.rx *= .42;
+    target.ry *= .42;
+    target.rz *= .10;
+  } else {
+    target.x -= (mx - .5) * 22 * depth;
+    target.y -= (my - .5) * 17 * depth;
+    const horizontalClearance = clamp(1 - Math.abs(point.x) / (heroWidth * .56 + BW * .6), 0, 1);
+    const verticalClearance = clamp((Math.abs(point.y) / H - .21) / .11, 0, 1);
+    const clearance = horizontalClearance * verticalClearance;
+    target.s -= .26 * clearance;
+    target.y += Math.sign(point.y) * 12 * clearance;
+    if (!immediate) {
+      target.y += Math.sin(seconds * .75 + book.index * 1.6) * 3.5;
+      target.rz += Math.sin(seconds * .64 + book.index * 1.25) * 1.9;
+    }
+  }
+
+  if (book === hover) {
+    target.z = 65;
+    target.s *= 1.1;
+    target.rz *= .35;
+    target.open = .035;
+    if (!immediate) {
+      target.rx = clamp((cursor.y - book.p.y) / (BH * book.p.s) * -18, -11, 11);
+      target.ry = clamp((cursor.x - book.p.x) / (BW * book.p.s) * 24, -14, 14);
+      target.y -= 6;
+    }
+  }
+  if (gesture?.book === book) {
+    target.x = gesture.x + gesture.offsetX;
+    target.y = gesture.y + gesture.offsetY;
+    target.z = 105;
+    target.s = 1.12;
+    target.open = 0;
+    target.rz = book.tilt + clamp(gesture.vx * 2.2, -56, 56);
+    target.ry = clamp(gesture.vx * 3, -47, 47);
+    target.rx = clamp(-gesture.vy * 3, -47, 47);
+  }
+}
+
+function updateHover(now) {
+  if (courseIntro.open || !cursor.active || gesture || focus) {
+    hover = null;
+    return;
+  }
+  if (!cursor.moved && now - lastHoverAt < 55) return;
+  cursor.moved = false;
+  lastHoverAt = now;
+  const book = bookAt(document.elementFromPoint(cursor.x, cursor.y));
+  if (book && book !== hover) tooltip.textContent = book.label;
+  hover = book;
+}
+
+function paintInterface(grid, seconds, focusSeconds, step, immediate) {
+  tickSpring(ui.y, grid ? grid.heroCenter - H / 2 : 0, step, immediate);
+  tickSpring(ui.scale, grid ? grid.heroScale : 1, step, immediate);
+  tickSpring(ui.opacity, focus ? 0 : 1, step, immediate);
+  tickSpring(ui.line1, immediate || seconds > .03 ? 1 : 0, step, immediate);
+  tickSpring(ui.line2, immediate || seconds > .13 ? 1 : 0, step, immediate);
+  tickSpring(ui.actions, immediate || seconds > .25 ? 1 : 0, step, immediate);
+  hero.style.transform = `translate(-50%, -50%) translateY(${ui.y.p}px) scale(${ui.scale.p})`;
+  hero.style.opacity = clamp(ui.opacity.p, 0, 1);
+  headlines[0].style.transform = `translateY(${114 * (1 - ui.line1.p)}%)`;
+  headlines[1].style.transform = `translateY(${114 * (1 - ui.line2.p)}%)`;
+  heroActions.style.opacity = clamp(ui.actions.p, 0, 1);
+  heroActions.style.transform = `translateY(${11 * (1 - ui.actions.p)}px)`;
+
+  tickSpring(ui.arrow, cta.matches(":hover, :focus-visible") ? -40 : 0, step, immediate);
+  arrow.style.transform = `rotate(${ui.arrow.p}deg)`;
+  cta.style.transform = `scale(${Math.min(1.55, 1 / ui.scale.p)})`;
+  tickSpring(ui.tooltip, hover ? 1 : 0, step, immediate);
+  tooltip.style.opacity = clamp(ui.tooltip.p, 0, 1);
+  if (hover) {
+    const x = clamp(cursor.x + 13, 9, W - tooltip.offsetWidth - 9);
+    const y = cursor.y > H - 46 ? cursor.y - 37 : cursor.y + 15;
+    tooltip.style.transform = `translate3d(${x}px,${y}px,0)`;
+  }
+
+  for (const [index, item] of panelItems.entries()) {
+    const show = focus && (immediate || focusSeconds >= .10 + index * .07);
+    tickSpring(item, show ? 1 : 0, step, immediate);
+    item.node.style.opacity = clamp(item.p, 0, 1);
+    item.node.style.transform = `translateY(${16 * (1 - item.p)}px)`;
+  }
+}
+
+function animate(now) {
+  const dt = clamp((now - frameTime) / 1000, 0, .033);
+  frameTime = now;
+  const step = dt / 4;
+  const seconds = (now - started) / 1000;
+  const focusSeconds = (now - openedAt) / 1000;
+  const immediate = motion.matches;
+  if (layout === "orbit" && !focus && !courseIntro.open && (!gesture || gesture.book)) {
+    phase = wrap(phase + (immediate ? 0 : dt * .032) + spin * dt * 60, TAU);
+  }
+  spin *= .93 ** (dt * 60);
+  updateHover(now);
+  const mx = cursor.active && !immediate ? clamp(cursor.x / W, 0, 1) : .5;
+  const my = cursor.active && !immediate ? clamp(cursor.y / H, 0, 1) : .5;
+  const grid = layout === "grid" ? gridPositions() : null;
+  for (const book of books) {
+    assignTarget(book, grid, seconds, focusSeconds, mx, my, immediate);
+    updateBook(book, step, immediate);
+  }
+  [...books].sort((a, b) => a.p.z - b.p.z).forEach(paintBook);
+  paintInterface(grid, seconds, focusSeconds, step, immediate);
+  requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
