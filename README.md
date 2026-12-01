@@ -2,7 +2,7 @@
 
 按课程浏览可视化笔记，并通过课堂测验复习知识点。目前包含 Day 1、Day 2 和 Day 2 课堂测验。
 
-**[打开在线笔记](https://chengmingx6-creator.github.io/jiutian-ai-notes/)**
+**[打开在线笔记](https://jiutian-ai-notes-chengming.opalescentcrab64.chatgpt.site/)**
 
 ```mermaid
 flowchart LR
@@ -21,4 +21,6 @@ flowchart LR
 
 直接打开 `index.html`，或运行 `python3 -m http.server 8000` 后访问本地服务。
 
-GitHub Pages 从 `main` 分支根目录发布。更新网页并推送到本仓库后，等待 Pages 部署成功，原分享网址会显示最新内容。
+网站通过 Sites 托管，任何持有上方链接的人都可以访问。本仓库保存可公开的网页源码。
+
+更新时同时推送本仓库并重新发布同一个 Sites 项目，保持分享链接不变。原始转写与设计素材保存在独立的私有资料仓库中。
