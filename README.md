@@ -1,6 +1,6 @@
 # 九天 AI 课程笔记
 
-按课程浏览可视化笔记，并通过课堂测验复习知识点。目前包含 Day 1 至 Day 4 和 Day 2、Day 3 的课堂测验。
+按课程浏览可视化笔记，并通过课堂测验复习知识点。目前包含 Day 1 至 Day 4 的笔记和 Day 2 至 Day 4 的课堂测验。
 
 **[打开在线笔记](https://jiutian-ai-notes-chengming.opalescentcrab64.chatgpt.site/)**
 
@@ -14,6 +14,8 @@ flowchart LR
     D -->|回顾知识点| C
     E -->|自测练习| F[Day 3 课堂测验]
     F -->|回顾知识点| E
+    G -->|自测练习| H[Day 4 课堂测验]
+    H -->|回顾知识点| G
 ```
 
 | 页面 | 功能 |
@@ -25,6 +27,7 @@ flowchart LR
 | `day-4.html` | Day 4 笔记 |
 | `day-2-quiz.html` | Day 2 课堂测验 |
 | `day-3-quiz.html` | Day 3 课堂测验与成绩单 |
+| `day-4-quiz.html` | Day 4 课堂测验与成绩单 |
 
 直接打开 `index.html`，或运行 `python3 -m http.server 8000` 后访问本地服务。
 
